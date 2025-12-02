@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strip - Réseau Social</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6d98ba;
+            --accent-color: #ff6b6b;
+            --dark-bg: #1a1a2e;
+            --dark-card: #16213e;
+            --dark-text: #e6e6e6;
+            --light-bg: #f5f5f5;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        body.dark-theme {
+            background-color: var(8--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            margin-right: 20px;
+        }
+
+        .profile-card {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .dark-theme .profile-card {
+            background-color: var(--dark-card);
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .profile-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .dark-theme .stat-label {
+            color: #aaa;
+        }
+
+        .menu {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .menu {
+            background-color: var(--dark-card);
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(74, 111, 165, 0.1);
+        }
+
+        .dark-theme .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-item.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Feed */
+        .feed {
+            flex: 1;
+        }
+
+        .create-post {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .create-post {
+            background-color: var(--dark-card);
+        }
+
+        .create-post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .create-post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .create-post input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            outline: none;
+            background-color: var(--light-bg);
+        }
+
+        .dark-theme .create-post input {
+            background-color: var(--dark-bg);
+            border-color: #444;
+            color: var(--dark-text);
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .create-post-action {
+            display: flex;
+            align-items: center;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .dark-theme .create-post-action {
+            color: #aaa;
+        }
+
+        .create-post-action i {
+            margin-right: 5px;
+        }
+
+        .post {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .post {
+            background-color: var(--dark-card);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .post-user-info {
+            flex: 1;
+        }
+
+        .post-username {
+            font-weight: bold;
+        }
+
+        .post-time {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .dark-theme .post-time {
+            color: #aaa;
+        }
+
+        .post-options {
+            color: #777;
+            cursor: pointer;
+        }
+
+        .post-content {
+            margin-bottom: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+            margin-bottom: 15px;
+        }
+
+        .dark-theme .post-actions {
+            border-color: #444;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .dark-theme .post-action {
+            color: #aaa;
+        }
+
+        .post-action i {
+            margin-right: 5px;
+        }
+
+        .post-action.active {
+            color: var(--accent-color);
+        }
+
+        .post-comments {
+            margin-top: 15px;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .comment-content {
+            flex: 1;
+            background-color: var(--light-bg);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .dark-theme .comment-content {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .comment-username {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .add-comment {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .add-comment input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            outline: none;
+            background-color: var(--light-bg);
+        }
+
+        .dark-theme .add-comment input {
+            background-color: var(--dark-bg);
+            border-color: #444;
+            color: var(--dark-text);
+        }
+
+        .add-comment button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 15px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-theme .modal-content {
+            background-color: var(--dark-card);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .dark-theme .close-modal {
+            color: #aaa;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            outline: none;
+            background-color: var(--light-bg);
+        }
+
+        .dark-theme .form-control {
+            background-color: var(--dark-bg);
+            border-color: #444;
+            color: var(--dark-text);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #ddd;
+        }
+
+        .dark-theme .divider::before {
+            background-color: #444;
+        }
+
+        .divider span {
+            background-color: var(--light-card);
+            padding: 0 10px;
+            position: relative;
+        }
+
+        .dark-theme .divider span {
+            background-color: var(--dark-card);
+        }
+
+        .btn-google {
+            background-color: #db4437;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-google i {
+            margin-right: 10px;
+        }
+
+        /* Settings */
+        .settings-section {
+            margin-bottom: 25px;
+        }
+
+        .settings-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dark-theme .settings-title {
+            border-bottom-color: #444;
+        }
+
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dark-theme .settings-option {
+            border-bottom-color: #333;
+        }
+
+        .settings-option:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+            
+            header {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <span>Strip</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher...">
+            <i class="fas fa-search"></i>
+        </div>
+        <div class="user-actions">
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button id="settings-btn"><i class="fas fa-cog"></i></button>
+            <button id="login-btn"><i class="fas fa-user"></i></button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="profile-card">
+                <img src="https://via.placeholder.com/80" alt="Profile" class="profile-img">
+                <div class="profile-name">CHRIS PARKER</div>
+                <div class="profile-bio">Développeur passionné</div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">245</div>
+                        <div class="stat-label">Abonnés</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Abonnements</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Publications</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">Modifier le profil</button>
+            </div>
+
+            <div class="menu">
+                <div class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Fil d'actualité</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Amis</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Favoris</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-quote-right"></i>
+                    <span>Citations</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Position</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feed -->
+        <div class="feed">
+            <div class="create-post">
+                <div class="create-post-header">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="create-post-avatar">
+                    <input type="text" placeholder="Quoi de neuf, John?">
+                </div>
+                <div class="create-post-actions">
+                    <div class="create-post-action">
+                        <i class="fas fa-image"></i>
+                        <span>Photo</span>
+                    </div>
+                    <div class="create-post-action">
+                        <i class="fas fa-video"></i>
+                        <span>Vidéo</span>
+                    </div>
+                    <div class="create-post-action">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Position</span>
+                    </div>
+                    <div class="create-post-action">
+                        <i class="fas fa-quote-right"></i>
+                        <span>Citation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Post -->
+            <div class="post">
+                <div class="post-header">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="post-username">Marie Martin</div>
+                        <div class="post-time">Il y a 2 heures</div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>La vie est un mystère qu'il faut vivre, et non un problème à résoudre.</p>
+                    <p>#citation #philosophie</p>
+                </div>
+                <div class="post-actions">
+                    <div class="post-action">
+                        <i class="far fa-heart"></i>
+                        <span>42</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-comment"></i>
+                        <span>8</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-share-square"></i>
+                        <span>Partager</span>
+                    </div>
+                </div>
+                <div class="post-comments">
+                    <div class="comment">
+                        <img src="https://via.placeholder.com/30" alt="Avatar" class="comment-avatar">
+                        <div class="comment-content">
+                            <div class="comment-username">Paul Durand</div>
+                            <div class="comment-text">Très belle citation !</div>
+                        </div>
+                    </div>
+                    <div class="add-comment">
+                        <input type="text" placeholder="Ajouter un commentaire...">
+                        <button>Publier</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Another Example Post -->
+            <div class="post">
+                <div class="post-header">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="post-avatar">
+                    <div class="post-user-info">
+                        <div class="post-username">Thomas Bernard</div>
+                        <div class="post-time">Il y a 5 heures</div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Punchline du jour : "La vie c'est comme une cigarette, tu la fumes jusqu'au filtre puis tu la jettes."</p>
+                    <p>#punchline #rap</p>
+                </div>
+                <img src="https://via.placeholder.com/500x300" alt="Post Image" class="post-image">
+                <div class="post-actions">
+                    <div class="post-action active">
+                        <i class="fas fa-heart"></i>
+                        <span>127</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-comment"></i>
+                        <span>24</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="far fa-share-square"></i>
+                        <span>Partager</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="create-post-fab">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Connexion</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            </form>
+            <div class="divider">
+                <span>Ou</span>
+            </div>
+            <button class="btn btn-google btn-block">
+                <i class="fab fa-google"></i>
+                Se connecter avec Google
+            </button>
+            <div style="text-align: center; margin-top: 15px;">
+                <p>Pas de compte? <a href="#" id="show-register">S'inscrire</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Créer un compte</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nom complet</label>
+                    <input type="text" id="register-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mot de passe</label>
+                    <input type="password" id="register-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirmer le mot de passe</label>
+                    <input type="password" id="register-confirm-password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">S'inscrire</button>
+            </form>
+            <div class="divider">
+                <span>Ou</span>
+            </div>
+            <button class="btn btn-google btn-block">
+                <i class="fab fa-google"></i>
+                S'inscrire avec Google
+            </button>
+            <div style="text-align: center; margin-top: 15px;">
+                <p>Déjà un compte? <a href="#" id="show-login">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Paramètres</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="settings-sections">
+                <div class="settings-section">
+                    <div class="settings-title">Mon compte</div>
+                    <div class="settings-option">
+                        <span>Créer une chaîne</span>
+                        <button class="btn btn-primary">Créer</button>
+                    </div>
+                    <div class="settings-option">
+                        <span>Ajouter le numéro de téléphone</span>
+                        <button class="btn btn-primary">Ajouter</button>
+                    </div>
+                    <div class="settings-option">
+                        <span>Partager et inviter des amis</span>
+                        <button class="btn btn-primary">Partager</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-title">Langue</div>
+                    <div class="settings-option">
+                        <span>Français</span>
+                        <input type="radio" name="language" checked>
+                    </div>
+                    <div class="settings-option">
+                        <span>English</span>
+                        <input type="radio" name="language">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-title">Thème</div>
+                    <div class="settings-option">
+                        <span>Sombre</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="theme-switch">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-title">Confidentialité</div>
+                    <div class="settings-option">
+                        <span>Qui peut voir ma photo de profil</span>
+                        <select>
+                            <option>Amis</option>
+                            <option>Tout le monde</option>
+                            <option>Personne</option>
+                        </select>
+                    </div>
+                    <div class="settings-option">
+                        <span>Ajouter un code PIN</span>
+                        <button class="btn btn-primary">Ajouter</button>
+                    </div>
+                    <div class="settings-option">
+                        <span>Ajouter empreinte biométrique</span>
+                        <button class="btn btn-primary">Ajouter</button>
+                    </div>
+                    <div class="settings-option">
+                        <span>Partager ma position</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-title">Intégrations</div>
+                    <div class="settings-option">
+                        <span>Ajouter le compte WhatsApp</span>
+                        <button class="btn btn-primary">Ajouter</button>
+                    </div>
+                    <div class="settings-option">
+                        <span>Vérification en deux étapes</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeSwitch = document.getElementById('theme-switch');
+        const loginBtn = document.getElementById('login-btn');
+        const settingsBtn = document.getElementById('settings-btn');
+        const createPostFab = document.getElementById('create-post-fab');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const settingsModal = document.getElementById('settings-modal');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const closeModals = document.querySelectorAll('.close-modal');
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            document.body.classList.toggle('light-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                themeSwitch.checked = true;
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                themeSwitch.checked = false;
+            }
+        });
+
+        themeSwitch.addEventListener('change', () => {
+            if (themeSwitch.checked) {
+                document.body.classList.add('dark-theme');
+                document.body.classList.remove('light-theme');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.classList.add('light-theme');
+                document.body.classList.remove('dark-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Modal Controls
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        settingsBtn.addEventListener('click', () => {
+            settingsModal.style.display = 'flex';
+        });
+
+        createPostFab.addEventListener('click', () => {
+            alert("Fonctionnalité de création de publication - À implémenter");
+        });
+
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        closeModals.forEach(btn => {
+            btn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+                settingsModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+            if (e.target === settingsModal) {
+                settingsModal.style.display = 'none';
+            }
+        });
+
+        // Form Submissions
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Connexion réussie! (simulation)');
+            loginModal.style.display = 'none';
+        });
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Inscription réussie! (simulation)');
+            registerModal.style.display = 'none';
+        });
+
+        // Post Interactions
+        document.querySelectorAll('.post-action').forEach(action => {
+            action.addEventListener('click', function() {
+                if (this.querySelector('.fa-heart')) {
+                    const icon = this.querySelector('.fa-heart');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.classList.add('active');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
